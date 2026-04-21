@@ -1,0 +1,31 @@
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace = "io.snapbug.sdk.reactnative"
+
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+        freeCompilerArgs += ["-Xskip-metadata-version-check"]
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/java"
+    }
+
+    dependencies {
+        implementation("io.snapbug.sdk:snapbug-android:1.4.0")
+        implementation("com.facebook.react:react-android:+")
+    }
+}
